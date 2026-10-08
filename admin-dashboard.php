@@ -469,6 +469,7 @@ if (isset($_GET['msg'])) {
     <a href="admin-nouveau-virement.php"><i class="fas fa-plus-circle"></i> Nouveau virement</a>
     <a href="admin-clients.php"><i class="fas fa-users"></i> Clients</a>
     <a href="admin-logos.php"><i class="fas fa-image"></i> Logos</a>
+    <a href="admin-parametres.php"><i class="fas fa-cog"></i> Paramètres</a>
     <a href="logout.php" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 50px;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
 </nav>
     </div>

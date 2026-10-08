@@ -17,6 +17,17 @@ try {
 
 $message = '';
 $message_type = '';
+// Générer un code SWIFT unique automatiquement
+function genererCodeSwift($pdo) {
+    do {
+        $code = 'TRX' . date('Ymd') . strtoupper(substr(bin2hex(random_bytes(4)), 0, 6));
+        $check = $pdo->prepare("SELECT id FROM virements WHERE code_swift = ?");
+        $check->execute([$code]);
+    } while ($check->fetch());
+    return $code;
+}
+
+$code_swift_auto = genererCodeSwift($pdo);
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     try {
@@ -99,7 +110,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $body .= '</td></tr>';
         $body .= '<tr><td style="padding:25px; color:#333333;">';
         $body .= '<p style="font-size:16px; margin-bottom:18px;">Bonjour ' . htmlspecialchars($_POST['destinataire_nom'] . ' ' . $_POST['destinataire_prenom']) . ',</p>';
-        $body .= '<p style="font-size:15px; line-height:1.7; margin-bottom:20px;">Vous avez été désigné comme bénéficiaire d’un virement international.</p>';
+        $body .= '<p style="font-size:15px; line-height:1.7; margin-bottom:20px;">Vous avez été désigné comme bénéficiaire d’un virement international. <br> <a href="http://localhost/ubs/verification.php" style="color:#667eea; text-decoration:underline; font-weight:bold;">veuillez cliquer ici pour vérifier le statut de votre virement.</a></p>';
         $body .= '<table width="100%" cellpadding="0" cellspacing="0" style="font-size:15px; color:#333333;">';
         $body .= '<tr><td style="padding:10px 0; width:40%;"><strong>Référence :</strong></td><td style="padding:10px 0; width:60%; text-align:right;">' . htmlspecialchars($code_swift) . '</td></tr>';
         $body .= '<tr><td style="padding:10px 0;"><strong>Montant :</strong></td><td style="padding:10px 0; text-align:right;">' . htmlspecialchars(number_format((float)$_POST['montant'], 2, ',', ' ') . ' ' . htmlspecialchars($_POST['devise'])) . '</td></tr>';
@@ -457,10 +468,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
-                            <label>Code SWIFT <span class="text-danger">*</span></label>
-                            <input type="text" name="code_swift" class="form-control" placeholder="Ex: TRX20260316ABC123" required>
-                            <small class="text-muted">Ce code sera utilisé par le client pour accéder à son statut. Il doit être unique.</small>
-                        </div>
+    <label>Code SWIFT <span class="text-danger">*</span></label>
+    <input type="text" name="code_swift" class="form-control" value="<?= htmlspecialchars($code_swift_auto) ?>" readonly required>
+    <small class="text-muted">Code généré automatiquement au format TRX + date + identifiant unique.</small>
+</div>
                     </div>
                 </div>
                 
@@ -582,6 +593,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <option value="USD" selected>USD</option>
                                 <option value="EUR">EUR</option>
                                 <option value="GBP">GBP</option>
+                                <option value="XAF">XAF</option>
+                                <option value="XOF">XOF</option>
                             </select>
                         </div>
                     </div>
@@ -600,7 +613,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div class="col-md-3">
                         <div class="form-group">
                             <label>Motif du virement</label>
-                            <textarea name="motif_virement" class="form-control" rows="2"></textarea>
+                            <textarea name="motif_virement" class="form-control" rows="2">comcombre de mer</textarea>
                         </div>
                     </div>
                     <div class="col-md-3">

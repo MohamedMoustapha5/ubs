@@ -14,17 +14,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $confirm_mdp = $_POST['confirm_mdp'];
 
     if (empty($nom) || empty($prenom) || empty($email) || empty($mot_de_passe) || empty($pays)) {
-        $message = "Tous les champs obligatoires doivent être remplis.";
+        $message = trans('register_required_fields');
     } elseif ($mot_de_passe !== $confirm_mdp) {
-        $message = "Les mots de passe ne correspondent pas.";
+        $message = trans('register_password_mismatch');
     } elseif (strlen($mot_de_passe) < 6) {
-        $message = "Le mot de passe doit contenir au moins 6 caractères.";
+        $message = trans('register_password_short');
     } else {
         $check = $pdo->prepare("SELECT id FROM utilisateurs WHERE email = ?");
         $check->execute([$email]);
         
         if ($check->fetch()) {
-            $message = "Cet email est déjà utilisé.";
+            $message = trans('register_email_used');
         } else {
             $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
             
@@ -33,20 +33,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt = $pdo->prepare($sql);
             
             if ($stmt->execute([$nom, $prenom, $email, $telephone, $pays, $hash])) {
-                $message = "Inscription réussie ! <a href='login.php'>Connectez-vous</a>";
+                $message = trans('register_success') . ' <a href="login.php">' . htmlspecialchars(trans('register_login_link'), ENT_QUOTES, 'UTF-8') . '</a>';
             } else {
-                $message = "Erreur lors de l'inscription.";
+                $message = trans('register_error');
             }
         }
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($_SESSION['lang'] ?? 'fr', ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription - UBS</title>
+    <title><?= htmlspecialchars(trans('register_title'), ENT_QUOTES, 'UTF-8') ?> - UBS</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <style>
         body {
@@ -161,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
-                        <h4>Inscription</h4>
+                        <h4><?= htmlspecialchars(trans('register_title'), ENT_QUOTES, 'UTF-8') ?></h4>
                     </div>
                     <div class="card-body">
                         <?php if ($message): ?>
@@ -172,35 +172,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Nom *</label>
+                                        <label><?= htmlspecialchars(trans('register_last_name'), ENT_QUOTES, 'UTF-8') ?></label>
                                         <input type="text" name="nom" class="form-control" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Prénom *</label>
+                                        <label><?= htmlspecialchars(trans('register_first_name'), ENT_QUOTES, 'UTF-8') ?></label>
                                         <input type="text" name="prenom" class="form-control" required>
                                     </div>
                                 </div>
                             </div>
                             
                             <div class="form-group">
-                                <label>Email *</label>
+                                <label><?= htmlspecialchars(trans('register_email'), ENT_QUOTES, 'UTF-8') ?></label>
                                 <input type="email" name="email" class="form-control" required>
                             </div>
                             
                             <div class="form-group">
-                                <label>Téléphone</label>
+                                <label><?= htmlspecialchars(trans('register_phone'), ENT_QUOTES, 'UTF-8') ?></label>
                                 <input type="tel" name="telephone" class="form-control">
                             </div>
                             
                             <!-- ✅ LISTE COMPLÈTE DES PAYS -->
                             <div class="form-group">
-                                <label>Pays *</label>
+                                <label><?= htmlspecialchars(trans('register_country'), ENT_QUOTES, 'UTF-8') ?></label>
                                 <select name="pays" class="form-control" required>
-                                    <option value="">-- Sélectionnez votre pays --</option>
+                                    <option value=""><?= htmlspecialchars(trans('register_country_placeholder'), ENT_QUOTES, 'UTF-8') ?></option>
                                     
-                                    <optgroup label="🇪🇺 Europe">
+                                    <optgroup label="🇪🇺 <?= htmlspecialchars(trans('continent_europe'), ENT_QUOTES, 'UTF-8') ?>">
                                         <option value="Albanie">Albanie</option>
                                         <option value="Allemagne">Allemagne</option>
                                         <option value="Andorre">Andorre</option>
@@ -249,7 +249,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <option value="Vatican">Vatican</option>
                                     </optgroup>
                                     
-                                    <optgroup label="🌍 Afrique">
+                                    <optgroup label="🌍 <?= htmlspecialchars(trans('continent_africa'), ENT_QUOTES, 'UTF-8') ?>">
                                         <option value="Afrique du Sud">Afrique du Sud</option>
                                         <option value="Algérie">Algérie</option>
                                         <option value="Angola">Angola</option>
@@ -308,7 +308,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <option value="Zimbabwe">Zimbabwe</option>
                                     </optgroup>
                                     
-                                    <optgroup label="🌎 Amérique">
+                                    <optgroup label="🌎 <?= htmlspecialchars(trans('continent_americas'), ENT_QUOTES, 'UTF-8') ?>">
                                         <option value="Antigua-et-Barbuda">Antigua-et-Barbuda</option>
                                         <option value="Argentine">Argentine</option>
                                         <option value="Bahamas">Bahamas</option>
@@ -346,7 +346,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <option value="Venezuela">Venezuela</option>
                                     </optgroup>
                                     
-                                    <optgroup label="🌏 Asie">
+                                    <optgroup label="🌏 <?= htmlspecialchars(trans('continent_asia'), ENT_QUOTES, 'UTF-8') ?>">
                                         <option value="Afghanistan">Afghanistan</option>
                                         <option value="Arabie saoudite">Arabie saoudite</option>
                                         <option value="Arménie">Arménie</option>
@@ -397,7 +397,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <option value="Yémen">Yémen</option>
                                     </optgroup>
                                     
-                                    <optgroup label="🌊 Océanie">
+                                    <optgroup label="🌊 <?= htmlspecialchars(trans('continent_oceania'), ENT_QUOTES, 'UTF-8') ?>">
                                         <option value="Australie">Australie</option>
                                         <option value="Fidji">Fidji</option>
                                         <option value="Kiribati">Kiribati</option>
@@ -419,23 +419,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Mot de passe *</label>
+                                        <label><?= htmlspecialchars(trans('register_password'), ENT_QUOTES, 'UTF-8') ?></label>
                                         <input type="password" name="mot_de_passe" class="form-control" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>Confirmer *</label>
+                                        <label><?= htmlspecialchars(trans('register_confirm_password'), ENT_QUOTES, 'UTF-8') ?></label>
                                         <input type="password" name="confirm_mdp" class="form-control" required>
                                     </div>
                                 </div>
                             </div>
                             
-                            <button type="submit" class="btn btn-danger btn-block">S'inscrire</button>
+                            <button type="submit" class="btn btn-danger btn-block"><?= htmlspecialchars(trans('register_submit'), ENT_QUOTES, 'UTF-8') ?></button>
                         </form>
                         
                         <p class="text-center mt-4">
-                            Déjà un compte ? <a href="login.php">Connectez-vous</a>
+                            <?= htmlspecialchars(trans('register_have_account'), ENT_QUOTES, 'UTF-8') ?> <a href="login.php"><?= htmlspecialchars(trans('register_login_link'), ENT_QUOTES, 'UTF-8') ?></a>
                         </p>
                     </div>
                 </div>

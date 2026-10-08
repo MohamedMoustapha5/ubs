@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : ven. 08 mai 2026 à 12:44
+-- Généré le : mar. 06 oct. 2026 à 08:54
 -- Version du serveur : 9.1.0
 -- Version de PHP : 8.3.14
 
@@ -68,14 +68,17 @@ CREATE TABLE IF NOT EXISTS `configuration` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `cle` (`cle`),
   KEY `cle_2` (`cle`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `configuration`
 --
 
 INSERT INTO `configuration` (`id`, `cle`, `valeur`, `date_creation`, `date_modification`) VALUES
-(1, 'logo_actif', 'images/logo2.jpg.jpg', '2026-05-08 12:56:42', '2026-05-08 13:41:45');
+(1, 'logo_actif', 'images/logo.png', '2026-05-08 12:56:42', '2026-10-05 05:05:31'),
+(2, 'email_destination', '', '2026-10-05 04:11:00', '2026-10-05 04:11:00'),
+(3, 'telephone_assistance', '+331257457856', '2026-10-05 04:11:00', '2026-10-06 08:37:22'),
+(4, 'adresse_banque_expediteur', '', '2026-10-05 04:37:49', '2026-10-06 08:37:22');
 
 -- --------------------------------------------------------
 
@@ -95,7 +98,7 @@ CREATE TABLE IF NOT EXISTS `historique_acces` (
   PRIMARY KEY (`id`),
   KEY `virement_id` (`virement_id`),
   KEY `user_id` (`user_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `historique_acces`
@@ -109,7 +112,9 @@ INSERT INTO `historique_acces` (`id`, `virement_id`, `user_id`, `code_swift`, `d
 (5, 9, 1, 'TRX2026000166', '2026-04-04 15:18:35', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0'),
 (6, 9, 7, 'TRX2026000166', '2026-04-05 01:59:05', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0'),
 (7, 9, 1, 'TRX2026000166', '2026-04-14 10:29:06', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0'),
-(8, 9, 1, 'TRX2026000166', '2026-04-24 22:32:45', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0');
+(8, 9, 1, 'TRX2026000166', '2026-04-24 22:32:45', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0'),
+(9, 9, 1, 'TRX2026000166', '2026-06-07 22:54:55', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0'),
+(10, 17, 3, '123456789', '2026-07-17 19:28:42', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0');
 
 -- --------------------------------------------------------
 
@@ -194,7 +199,7 @@ CREATE TABLE IF NOT EXISTS `virements` (
   `code_swift` varchar(50) DEFAULT NULL,
   `date_creation` datetime DEFAULT CURRENT_TIMESTAMP,
   `date_valeur` datetime DEFAULT CURRENT_TIMESTAMP,
-  `motif_virement` text DEFAULT NULL,
+  `motif_virement` text,
   `expediteur_nom` varchar(100) DEFAULT NULL,
   `expediteur_prenom` varchar(100) DEFAULT NULL,
   `expediteur_pays` varchar(100) DEFAULT NULL,
@@ -221,17 +226,28 @@ CREATE TABLE IF NOT EXISTS `virements` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `code_swift` (`code_swift`),
   KEY `user_id` (`user_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `virements`
 --
 
-INSERT INTO `virements` (`id`, `user_id`, `code_swift`, `date_creation`, `expediteur_nom`, `expediteur_prenom`, `expediteur_pays`, `expediteur_numero_aba`, `expediteur_numero_compte`, `expediteur_nom_banque`, `destinataire_nom`, `destinataire_prenom`, `destinataire_pays`, `destinataire_code_banque`, `destinataire_code_guichet`, `destinataire_numero_compte`, `destinataire_nom_banque`, `devise`, `montant`, `motif`, `statut`, `contact_whatsapp`, `message_statut`, `client_email`, `pourcentage`, `expediteur_bic`, `destinataire_bic`) VALUES
-(8, 6, 'TRX2026012166', '2026-03-16 16:51:56', 'euro', 'kash', 'maroc', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', 'euro@gmail.com', 60, 'BKBCGB2L', 'UGABGALI'),
-(9, 6, 'TRX2026000166', '2026-03-16 17:35:14', 'iniesta', 'zizan', 'espagne', '136608876638', '10863257126321', 'uba', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', 'euro@gmail.com', 95, 'BKBCGB2L', 'UGABGALI'),
-(11, 1, 'TRX2026000213', '2026-03-17 18:08:57', 'toi', 'moi', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332569', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGBaa', 'UGABGAoo'),
-(12, 6, 'TRX2026012100', '2026-03-17 20:20:54', 'DAVID', 'lllll', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', '', 70, 'BKBCGB99', 'UGABGA98');
+INSERT INTO `virements` (`id`, `user_id`, `code_swift`, `date_creation`, `date_valeur`, `motif_virement`, `expediteur_nom`, `expediteur_prenom`, `expediteur_pays`, `expediteur_numero_aba`, `expediteur_numero_compte`, `expediteur_nom_banque`, `destinataire_nom`, `destinataire_prenom`, `destinataire_pays`, `destinataire_code_banque`, `destinataire_code_guichet`, `destinataire_numero_compte`, `destinataire_nom_banque`, `devise`, `montant`, `motif`, `statut`, `contact_whatsapp`, `message_statut`, `client_email`, `pourcentage`, `expediteur_bic`, `destinataire_bic`) VALUES
+(14, 1, '5991', '2026-07-17 00:30:37', '2026-07-17 00:00:00', 'objet d.art collection..', 'moustapha', 'zidan', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGB2L', 'UGABGALI'),
+(8, 6, 'TRX2026012166', '2026-03-16 16:51:56', '2026-07-17 16:08:33', NULL, 'euro', 'kash', 'maroc', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', 'euro@gmail.com', 60, 'BKBCGB2L', 'UGABGALI'),
+(15, 1, '456456', '2026-07-17 02:18:27', '2026-07-17 00:00:00', 'objet d\'art', 'DAVID', 'kash', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGB2L', 'UGABGALI'),
+(13, 6, 'TRX2026000188', '2026-05-08 15:11:21', '2026-07-17 16:08:33', NULL, 'ZINEDINE', 'ZIDANE', 'CAMEROUN', '1366088766398', '10863257126378', 'SGC', 'ACHRAF', 'HAKIMI', 'ARGENTINE', '///', '///', 'CI650 01541 014706750009 60', 'CITIBANK', 'USD', 55000.08, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 70, 'BKBCGB2L', 'UGABGALI'),
+(9, 6, 'TRX2026000166', '2026-03-16 17:35:14', '2026-07-17 16:08:33', NULL, 'iniesta', 'zizan', 'espagne', '136608876638', '10863257126321', 'uba', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', 'euro@gmail.com', 95, 'BKBCGB2L', 'UGABGALI'),
+(11, 1, 'TRX2026000213', '2026-03-17 18:08:57', '2026-07-17 16:08:33', NULL, 'toi', 'moi', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332569', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGBaa', 'UGABGAoo'),
+(12, 6, 'TRX2026012100', '2026-03-17 20:20:54', '2026-07-17 16:08:33', NULL, 'DAVID', 'lllll', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', '', 70, 'BKBCGB99', 'UGABGA98'),
+(16, 1, 'trx5991', '2026-07-17 16:20:29', '2026-07-17 00:00:00', 'concombre', 'alll', 'ulll', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGB2L', 'UGABGALI'),
+(17, 0, '123456789', '2026-07-17 19:24:31', '2026-07-17 00:00:00', 'Collection d\'objet d\'art', 'njoya', 'ABDEL', 'SUISSE', '136608876638', '10863257126321', 'SGC', 'AHMED', 'ZIDAN', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'UBA', 'USD', 95000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 85, 'BKBCGB2L', 'UGABGALI'),
+(18, 0, '657626049', '2026-07-17 21:44:11', '2026-07-17 00:00:00', 'CONCOMBRE DE MER', 'MOUSTAPHA EURO', 'dinero', 'argentine', '136608876638', '10863257126321', 'FRANCE', 'MERLIN', 'KANTE', 'BELGIQUE', '///', '///', 'CI650 01541 014706750009 60', 'CITIBANK', 'USD', 10000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGB2L', 'UGABGALI'),
+(19, 0, '5588', '2026-09-25 22:27:53', '2026-09-25 00:00:00', '', 'DAVID55', 'kash', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGB2L', 'UGABGALI'),
+(20, 0, '787475', '2026-09-25 22:45:28', '2026-09-25 00:00:00', 'comcombre de mer', 'DAVID23', 'kash', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGB2L', 'UGABGALI'),
+(21, 0, '6655', '2026-09-25 22:54:12', '2026-09-25 00:00:00', '', 'DAVID897', 'kash', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGB2L', 'UGABGALI'),
+(22, 0, '88997', '2026-09-25 23:03:15', '2026-09-25 00:00:00', 'comcombre de mer', 'DAVID', 'kash', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'XAF', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGB2L', 'UGABGALI'),
+(23, 0, 'TRX202609256A8CDF', '2026-09-25 23:44:30', '2026-09-25 00:00:00', 'comcombre de mer', 'oumarou', 'kash', 'ÉTATS-UNIS', '136608876638', '10863257126321', 'UBS', 'IRIE BI', 'ZAMBLE', 'CÔTE D\'IVOIRE', '///', '///', 'CI650 01541 014706750009 60', 'BANQUE DES DÉPÔTS DU TRÉSOR', 'USD', 55000.00, 'Chers clients votre virement est en cours et sera disponible dans votre compte après obtention d\'une attestation de conformité. Merci de contacter la direction de conformité pour l\'obtention.', 'En cours', '+33745332562', 'Veuillez noter que le virement sera annulé dans les 72heures si aucun justificatif n\'est fourni !!', NULL, 95, 'BKBCGB2L', 'UGABGALI');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

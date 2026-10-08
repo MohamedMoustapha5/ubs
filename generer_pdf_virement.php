@@ -32,7 +32,11 @@ $pdf->SetAutoPageBreak(true, 8);
 $pdf->AddPage();
 
 $logo_file = getActiveLogo();
-renderPageHeader($pdf, $logo_file, $virement);
+$sender_bank_address = trim((string) getConfig('adresse_banque_expediteur', ''));
+if ($sender_bank_address === '') {
+    $sender_bank_address = $virement['expediteur_pays'] ?? 'Pays émettrice';
+}
+renderPageHeader($pdf, $logo_file, $virement, $sender_bank_address);
 
 function renderSectionTitle($pdf, $title)
 {
@@ -64,7 +68,7 @@ function renderSeparator($pdf)
     $pdf->Ln(6);
 }
 
-function renderPageHeader($pdf, $logo_file, $virement)
+function renderPageHeader($pdf, $logo_file, $virement, $sender_bank_address)
 {
     if (file_exists($logo_file)) {
         $ext = strtolower(pathinfo($logo_file, PATHINFO_EXTENSION));
@@ -74,18 +78,31 @@ function renderPageHeader($pdf, $logo_file, $virement)
         } elseif ($ext === 'gif') {
             $img_type = 'GIF';
         }
-        $pdf->Image($logo_file, 15, 15, 45, 0, $img_type, '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $logo_width = 45;
+        $logo_alignment_y = 34;
+        $image_size = getimagesize($logo_file);
+        if ($image_size && $image_size[0] > 0 && $image_size[1] > 0) {
+            $logo_height = $logo_width * $image_size[1] / $image_size[0];
+            if ($logo_height > $logo_alignment_y) {
+                $logo_height = $logo_alignment_y;
+                $logo_width = $logo_height * $image_size[0] / $image_size[1];
+            }
+        } else {
+            $logo_height = 30;
+        }
+        $logo_y = $logo_alignment_y - $logo_height;
+        $pdf->Image($logo_file, 15, $logo_y, $logo_width, $logo_height, $img_type, '', 'T', false, 300, '', false, false, 0, false, false, false);
     }
 
     $pdf->SetFont('helvetica', 'B', 18);
     $pdf->SetXY(70, 18);
     $pdf->Cell(0, 6, $virement['expediteur_nom_banque'] ?? 'Banque émettrice', 0, 1, 'L');
     $pdf->SetFont('helvetica', '', 10);
-    $pdf->SetXY(70, 24);
-    $pdf->Cell(0, 5, $virement['expediteur_pays'] ?? 'Pays émettrice', 0, 1, 'L');
+    $pdf->SetXY(70, 26.5);
+    $pdf->MultiCell(120, 4, $sender_bank_address, 0, 'L', false, 1, 70, 26.5);
 
     $pdf->SetFont('helvetica', 'B', 20);
-    $pdf->SetY(42);
+    $pdf->SetY(max(42, $pdf->GetY() + 8));
     $pdf->Cell(0, 10, 'ORDRE DE VIREMENT INTERNATIONAL', 0, 1, 'C');
     $pdf->SetFont('helvetica', 'I', 10);
     $pdf->Cell(0, 6, 'International Transfer Order', 0, 1, 'C');
@@ -142,7 +159,7 @@ renderSectionTitle($pdf, 'Banques intermédiaires (Intermediary Institutions)');
 renderRow($pdf, 'Banque correspondante / Correspondent bank :', $virement['banque_correspondante'] ?? ($virement['expediteur_nom_banque'] ?? 'N/A'));
 
 $pdf->AddPage();
-renderPageHeader($pdf, $logo_file, $virement);
+renderPageHeader($pdf, $logo_file, $virement, $sender_bank_address);
 
 $pdf->SetFont('helvetica', 'B', 12);
 $pdf->Cell(0, 6, 'Résumé du suivi / Tracking Summary', 0, 1, 'L');

@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $mot_de_passe = $_POST['mot_de_passe'];
 
     if (empty($email) || empty($mot_de_passe)) {
-        $message = "Veuillez remplir tous les champs.";
+        $message = trans('login_fill_fields');
     } else {
         // Chercher l'utilisateur
         $stmt = $pdo->prepare("SELECT * FROM utilisateurs WHERE email = ?");
@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
             exit;
         } else {
-            $message = "Email ou mot de passe incorrect.";
+            $message = trans('login_invalid_credentials');
         }
     }
 }
@@ -40,11 +40,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <!-- Le reste de votre HTML reste IDENTIQUE -->
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($_SESSION['lang'] ?? 'fr', ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion - UBS</title>
+    <title><?= htmlspecialchars(trans('connexion'), ENT_QUOTES, 'UTF-8') ?> - UBS</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -52,31 +52,34 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-md-6">
+                <a href="index.php" class="btn btn-outline-secondary btn-sm mb-3">
+                    &larr; <?= htmlspecialchars(trans('retour_accueil'), ENT_QUOTES, 'UTF-8') ?>
+                </a>
                 <div class="card">
                     <div class="card-header bg-danger text-white">
-                        <h4 class="mb-0">Connexion</h4>
+                        <h4 class="mb-0"><?= htmlspecialchars(trans('connexion'), ENT_QUOTES, 'UTF-8') ?></h4>
                     </div>
                     <div class="card-body">
                         <?php if ($message): ?>
-                            <div class="alert alert-danger"><?= $message ?></div>
+                            <div class="alert alert-danger"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></div>
                         <?php endif; ?>
 
                         <form method="POST" action="">
                             <div class="form-group">
-                                <label>Email</label>
+                                <label><?= htmlspecialchars(trans('email'), ENT_QUOTES, 'UTF-8') ?></label>
                                 <input type="email" name="email" class="form-control" required>
                             </div>
                             
                             <div class="form-group">
-                                <label>Mot de passe</label>
+                                <label><?= htmlspecialchars(trans('mot_de_passe'), ENT_QUOTES, 'UTF-8') ?></label>
                                 <input type="password" name="mot_de_passe" class="form-control" required>
                             </div>
                             
-                            <button type="submit" class="btn btn-danger btn-block">Se connecter</button>
+                            <button type="submit" class="btn btn-danger btn-block"><?= htmlspecialchars(trans('login_submit'), ENT_QUOTES, 'UTF-8') ?></button>
                         </form>
                         
                         <p class="text-center mt-3">
-                            Pas encore de compte ? <a href="register.php">Inscrivez-vous</a>
+                            <?= htmlspecialchars(trans('login_no_account'), ENT_QUOTES, 'UTF-8') ?> <a href="register.php"><?= htmlspecialchars(trans('login_register_link'), ENT_QUOTES, 'UTF-8') ?></a>
                         </p>
                     </div>
                 </div>

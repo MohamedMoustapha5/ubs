@@ -28,11 +28,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($_SESSION['lang'] ?? 'fr', ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vérification du code</title>
+    <title><?= htmlspecialchars(trans('verification_title'), ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="verification.css?v=2">
 </head>
 <body>
@@ -43,16 +43,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <img src="<?= htmlspecialchars(getActiveLogo()) ?>" alt="Logo UBS">
                 </div>
                 <div class="meta-group meta-right">
-                    <div class="meta-title"><a href="index.php">Accueil</a></div>
-                    <div class="meta-subtitle">FR</div>
+                    <div class="meta-title"><a href="index.php"><?= htmlspecialchars(trans('accueil'), ENT_QUOTES, 'UTF-8') ?></a></div>
+                    <div class="meta-subtitle"><?= strtoupper(htmlspecialchars($_SESSION['lang'] ?? 'fr', ENT_QUOTES, 'UTF-8')) ?></div>
                 </div>
             </div>
 
             <div class="content-block">
-                <p class="intro-text">Renseignez votre code SWIFT (MT103) ou la référence de transaction pour consulter l'état de votre virement international en temps réel.</p>
+                <p class="intro-text"><?= htmlspecialchars(trans('verification_intro'), ENT_QUOTES, 'UTF-8') ?></p>
 
-                <h1 class="page-title">Référence SWIFT / MT103</h1>
-                <p class="page-subtitle">Saisissez votre code reçu par Email</p>
+                <h1 class="page-title"><?= htmlspecialchars(trans('verification_reference'), ENT_QUOTES, 'UTF-8') ?></h1>
+                <p class="page-subtitle"><?= htmlspecialchars(trans('verification_email_hint'), ENT_QUOTES, 'UTF-8') ?></p>
 
                 <?php if (!empty($message)) : ?>
                     <div class="message-box"><?= htmlspecialchars($message) ?></div>
@@ -60,14 +60,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 <form method="POST" class="verify-form">
                     <div class="form-row">
-                        <input type="text" name="code" class="verify-input" placeholder="Ex: TRXXXXXXXX" required>
+                        <input type="text" name="code" class="verify-input" placeholder="<?= htmlspecialchars(trans('verification_placeholder'), ENT_QUOTES, 'UTF-8') ?>" required>
                         <button type="submit" class="verify-button"><?= trans('verifier') ?></button>
                     </div>
                 </form>
             </div>
         </section>
 
-        <p class="hero-footer">Vos données sont chiffrées et protégées. Assistance 24/7 disponible via le chat. Besoin d'aide pour votre virement ?</p>
+        <p class="hero-footer"><?= htmlspecialchars(trans('verification_security'), ENT_QUOTES, 'UTF-8') ?></p>
     </div>
 </body>
 </html>
