@@ -1,7 +1,39 @@
 <?php
-// fonctions.php - (tout votre code existant + ajout à la fin)
+// Génération des coordonnées RIB utilisées par les comptes clients.
+function genererRoutingNumber() {
+    return str_pad((string) random_int(0, 999999999), 9, '0', STR_PAD_LEFT);
+}
 
-// ... vos fonctions existantes (genererRoutingNumber, etc.) ...
+function genererAccountNumber() {
+    global $pdo;
+
+    do {
+        $account_number = str_pad((string) random_int(0, 999999999999), 12, '0', STR_PAD_LEFT);
+        $stmt = $pdo->prepare("SELECT id FROM rib_bancaires WHERE account_number = ? LIMIT 1");
+        $stmt->execute([$account_number]);
+    } while ($stmt->fetch(PDO::FETCH_ASSOC));
+
+    return $account_number;
+}
+
+function genererSwiftCode() {
+    return 'UBSWUS33XXX';
+}
+
+function genererCleRIB($account_number) {
+    $digits = preg_replace('/\D/', '', (string) $account_number);
+    $remainder = 0;
+
+    for ($i = 0, $length = strlen($digits); $i < $length; $i++) {
+        $remainder = ($remainder * 10 + intval($digits[$i])) % 97;
+    }
+
+    return str_pad((string) $remainder, 2, '0', STR_PAD_LEFT);
+}
+
+function genererIbanFixe() {
+    return 'US02 0210 0012 3456 7890 1234';
+}
 
 // ========== FONCTIONS DE GESTION DES LOGOS ==========
 

@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (isset($user['role']) && $user['role'] === 'admin') {
                 header("Location: admin-dashboard.php"); // Admin va vers son dashboard
             } else {
-                header("Location: index.php"); // Client va vers l'accueil
+                header("Location: dashboard.php"); // Client va vers son espace client
             }
             exit;
         } else {

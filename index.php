@@ -198,23 +198,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'send_
     <nav class="mobile-nav-panel__nav">
         <a href="#home-section">Accueil</a>
 
-        <div class="mobile-nav-panel__group">
-            <button type="button" class="mobile-nav-panel__toggle" aria-expanded="false">
-                <?= $est_connecte ? htmlspecialchars($user_prenom) : trans('espace_client') ?>
-            </button>
-            <div class="mobile-nav-panel__submenu">
-                <?php if ($est_connecte): ?>
-                    <a href="dashboard.php"><?= trans('mon_compte') ?></a>
-                    <a href="client-cartes.php">Mes cartes</a>
-                    <a href="verification.php"><?= trans('verifier_statut') ?></a>
-                    <a href="client-rib.php">Mon RIB</a>
-                    <a href="logout.php" class="mobile-nav-panel__logout"><?= trans('deconnexion') ?></a>
-                <?php else: ?>
-                    <a href="login.php"><?= trans('connexion') ?></a>
-                    <a href="register.php"><?= trans('inscription') ?></a>
-                <?php endif; ?>
-            </div>
-        </div>
+        <?php if ($est_connecte): ?>
+            <a href="dashboard.php"><?= trans('mon_compte') ?></a>
+            <a href="client-cartes.php">Mes cartes</a>
+            <a href="verification.php"><?= trans('verifier_statut') ?></a>
+            <a href="client-rib.php">Mon RIB</a>
+            <a href="logout.php" class="mobile-nav-panel__logout"><?= trans('deconnexion') ?></a>
+        <?php else: ?>
+            <a href="login.php"><?= trans('connexion') ?></a>
+            <a href="register.php"><?= trans('inscription') ?></a>
+        <?php endif; ?>
 
         <div class="mobile-nav-panel__group">
             <button type="button" class="mobile-nav-panel__toggle" aria-expanded="false">
@@ -245,7 +238,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'send_
 
         <nav class="home-hero__desktop-nav" aria-label="Navigation principale">
           <a href="#home-section"><?= trans('accueil') ?></a>
-          <a href="<?= $est_connecte ? 'dashboard.php' : 'login.php' ?>"><?= trans('espace_client') ?></a>
           <a href="#about-section"><?= trans('a_propos') ?></a>
           <a href="#contact-section"><?= trans('contact') ?></a>
           <a href="verification.php"><?= trans('statut') ?></a>
